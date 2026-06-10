@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسسه خیریه حجة ابن الحسن عسکری (عج) برخوار</title>
+    
+    <!-- Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            850: '#064e3b',
+                            900: '#022c22',
+                        },
+                        gold: {
+                            400: '#f59e0b',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f7faf9;
+            scroll-behavior: smooth;
+        }
+
+        /* انیمیشن پالس برای پخش زنده */
+        .live-pulse {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.5; }
+        }
+
+        /* زیباسازی اسکرول‌بار */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0d5c3a;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+    <!-- نوتیفیکیشن موقت برای اکشن‌ها (Toast) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-emerald-850 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2 border-r-4 border-gold-500">
+        <i class="fa-solid fa-circle-check text-gold-400"></i>
+        <span id="toast-message">عملیات با موفقیت انجام شد</span>
+    </div>
+
+    <!-- هدر بار بالایی با اطلاعات ارتباطی -->
+    <div class="bg-emerald-900 text-white text-xs md:text-sm py-2 px-4 border-b border-gold-500/20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-phone text-gold-400 ml-1"></i> تماس: ۳۲۵ مشترک فعال</span>
+                <span class="hidden md:inline">|</span>
+                <span><i class="fa-solid fa-location-dot text-gold-400 ml-1"></i> استان اصفهان، شهرستان برخوار</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://eitaa.com/khairiehborkhar" target="_blank" class="hover:text-gold-400 transition"><i class="fa-solid fa-paper-plane ml-1"></i> کانال ایتا: khairiehborkhar@</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- منو ناوبری اصلی -->
+    <nav class="bg-white shadow-md sticky top-0 z-40 border-b-2 border-emerald-850/10">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-emerald-850 text-gold-400 rounded-full flex items-center justify-center shadow-md">
+                    <i class="fa-solid fa-hands-holding-child text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-black text-emerald-850 block text-md md:text-lg">خیریه حجة ابن الحسن عسکری (عج)</span>
+                    <span class="text-xs text-slate-500 block">منطقه برخوار اصفهان</span>
+                </div>
+            </div>
+            <div class="hidden lg:flex items-center gap-6 font-bold text-slate-600">
+                <a href="#about" class="hover:text-emerald-850 transition">درباره ما</a>
+                <a href="#campaign" class="hover:text-emerald-850 transition">پویش فطریه</a>
+                <a href="#live" class="hover:text-emerald-850 transition">پخش زنده فعالیت‌ها</a>
+                <a href="#eitaa-feed" class="hover:text-emerald-850 transition">آخرین اخبار ایتا</a>
+                <a href="#volunteer" class="hover:text-emerald-850 transition">همکاری داوطلبانه</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAdminPanel()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-lg text-sm font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span class="hidden md:inline">پنل مدیریت</span>
+                </button>
+                <a href="#payment-box" class="bg-gold-500 hover:bg-gold-600 text-emerald-950 px-4 py-2 rounded-lg text-sm font-black shadow-md transition">
+                    پرداخت آنلاین هدیه
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- بخش قهرمان اصلی سایت (Hero Section) -->
+    <header class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 text-white py-16 md:py-24 px-4 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+            <span class="bg-gold-500/20 text-gold-400 border border-gold-500/30 px-4 py-1.5 rounded-full text-xs md:text-sm font-bold mb-6 inline-block">
+                پایگاه رسمی اطلاع‌رسانی و دریافت حمایتهای مردمی
+            </span>
+            <h1 class="text-2xl md:text-5xl font-black mb-6 leading-relaxed">
+                موسسه خیریه حجة ابن الحسن عسکری <span class="text-gold-400">(عج)</span> برخوار
+            </h1>
+            <p class="text-sm md:text-xl text-emerald-100 max-w-3xl mx-auto mb-10 font-light leading-loose">
+                با تکیه بر کرامت الهی و یاری نیکوکاران، حامی بیماران صعب‌العلاج و خانواده‌های نیازمند در پهنه شهرستان برخوار هستیم. شفافیت مالی تعهد همیشگی ماست.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#payment-box" class="bg-gold-500 hover:bg-gold-600 text-emerald-950 px-8 py-3.5 rounded-xl font-black text-md shadow-lg transform hover:-translate-y-0.5 transition">
+                    <i class="fa-solid fa-heart ml-1"></i> پرداخت زکات فطره و کفارات
+                </a>
+                <a href="#eitaa-feed" class="bg-emerald-850 hover:bg-emerald-900 border border-emerald-700 text-white px-8 py-3.5 rounded-xl font-bold text-md transition">
+                    مشاهده فراخوان‌ها و اخبار
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش آماری زنده (KPIs Dashboard) -->
+    <section class="max-w-7xl mx-auto px-4 -mt-8 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-emerald-850 flex items-center gap-4">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-850 rounded-xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl font-black text-emerald-850" id="stat-families">۳۲۰ +</span>
+                    <span class="text-sm text-slate-500 font-bold">خانواده تحت پوشش مستمر</span>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-gold-500 flex items-center gap-4">
+                <div class="w-14 h-14 bg-amber-50 text-gold-600 rounded-xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-file-medical"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl font-black text-slate-800" id="stat-cases">۱۸۵ پرونده</span>
+                    <span class="text-sm text-slate-500 font-bold">بیماران صعب‌العلاج و سرطانی برخوار</span>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-xl border-b-4 border-emerald-850 flex items-center gap-4">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-850 rounded-xl flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-money-bill-trend-up"></i>
+                </div>
+                <div>
+                    <span class="block text-2xl font-black text-emerald-850" id="stat-transparency">۱۰۰٪</span>
+                    <span class="text-sm text-slate-500 font-bold">تخصیص مبالغ واریزی به بیماران</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 py-12">
+
+        <!-- بخش کمپین فعال (پویش فطریه سرطان) -->
+        <section id="campaign" class="mb-16">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="bg-emerald-850 p-8 text-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gold-500/20">
+                    <div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-gold-500 text-emerald-950 text-xs font-black px-2.5 py-1 rounded-md">پویش رمضان و شوال ۱۴۴۷</span>
+                            <span class="text-xs text-emerald-200">به‌روزرسانی لحظه‌ای</span>
+                        </div>
+                        <h2 class="text-xl md:text-3xl font-black">فطریه ما برای بیماران سرطانی شهرستان برخوار</h2>
+                    </div>
+                    <div class="text-left">
+                        <span class="text-xs text-emerald-200 block">هدف جمع‌آوری کمک‌ها</span>
+                        <span class="text-lg md:text-xl font-bold text-gold-400">تامین هزینه‌های درمانی و دارو</span>
+                    </div>
+                </div>
+                
+                <div class="p-6 md:p-8">
+                    <p class="text-slate-600 mb-8 leading-loose">
+                        مردم نیک‌اندیش شهرستان برخوار؛ شما می‌توانید زکات فطره (عام و سادات)، نذورات و کفارات خود را به منظور حمایت مستقیم از فرآیند پرهزینه درمان بیماران سرطانی تحت پوشش، از طریق شماره کارت‌های معتبر و رسمی زیر واریز فرمایید. کلیه حساب‌ها متعلق به <strong class="text-emerald-850">موسسه خیریه حجة ابن الحسن عسکری برخوار</strong> می‌باشد.
+                    </p>
+
+                    <!-- شماره کارت‌های رسمی -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-850/30 transition flex flex-col justify-between">
+                            <div>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-md mb-2 inline-block">بانک ملی ایران</span>
+                                <h3 class="font-black text-slate-700 text-md mb-3">مخصوص واریز زکات فطریه عام و خاص</h3>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-xs text-slate-400 block mb-1">شماره کارت (جهت کپی کلیک کنید)</span>
+                                <div onclick="copyText('6037991295058568')" class="bg-white border border-slate-200 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-slate-100 transition">
+                                    <span class="font-mono font-bold text-lg text-emerald-850 tracking-wider">6037-9912-9505-8568</span>
+                                    <i class="fa-solid fa-copy text-slate-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-850/30 transition flex flex-col justify-between">
+                            <div>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-bold px-2.5 py-1 rounded-md mb-2 inline-block">بانک سپه</span>
+                                <h3 class="font-black text-slate-700 text-md mb-3">مخصوص واریز زکات فطریه سادات</h3>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-xs text-slate-400 block mb-1">شماره کارت (جهت کپی کلیک کنید)</span>
+                                <div onclick="copyText('5892107444882259')" class="bg-white border border-slate-200 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-slate-100 transition">
+                                    <span class="font-mono font-bold text-lg text-emerald-850 tracking-wider">5892-1074-4488-2259</span>
+                                    <i class="fa-solid fa-copy text-slate-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-850/30 transition flex flex-col justify-between">
+                            <div>
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md mb-2 inline-block">بانک توسعه تعاون</span>
+                                <h3 class="font-black text-slate-700 text-md mb-3">مخصوص واریز کفاره روزه و فدیه</h3>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-xs text-slate-400 block mb-1">شماره کارت (جهت کپی کلیک کنید)</span>
+                                <div onclick="copyText('5029087001545279')" class="bg-white border border-slate-200 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-slate-100 transition">
+                                    <span class="font-mono font-bold text-lg text-emerald-850 tracking-wider">5029-0870-0154-5279</span>
+                                    <i class="fa-solid fa-copy text-slate-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-850/30 transition flex flex-col justify-between">
+                            <div>
+                                <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md mb-2 inline-block">بانک توسعه تعاون</span>
+                                <h3 class="font-black text-slate-700 text-md mb-3">شماره حساب عمومی کمک‌های درمانی</h3>
+                            </div>
+                            <div class="mt-4">
+                                <span class="text-xs text-slate-400 block mb-1">شماره کارت (جهت کپی کلیک کنید)</span>
+                                <div onclick="copyText('5029087001416398')" class="bg-white border border-slate-200 p-3 rounded-xl flex justify-between items-center cursor-pointer hover:bg-slate-100 transition">
+                                    <span class="font-mono font-bold text-lg text-emerald-850 tracking-wider">5029-0870-0141-6398</span>
+                                    <i class="fa-solid fa-copy text-slate-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- دو ستونه: درگاه پرداخت آنلاین فرمی + پخش زنده -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
+            
+            <!-- باکس فرم تعاملی پرداخت آنلاین -->
+            <div id="payment-box" class="lg:col-span-7 bg-white p-6 md:p-8 rounded-3xl shadow-xl border border-slate-100">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-gold-500/10 text-gold-600 rounded-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-black text-slate-800">فرم پرداخت آنلاین هدایا</h2>
+                        <p class="text-xs text-slate-400">اتصال به درگاه بانکی مستقیم و رسمی شاپرک</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-slate-600 mb-2">مبلغ واریزی پیشنهادی (تومان):</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setAmount(50000)" class="preset-btn bg-slate-50 hover:bg-slate-100 border border-slate-200 py-2.5 rounded-lg text-xs md:text-sm font-bold transition">۵0,000</button>
+                        <button onclick="setAmount(100000)" class="preset-btn bg-slate-50 hover:bg-slate-100 border border-slate-200 py-2.5 rounded-lg text-xs md:text-sm font-bold transition">۱00,000</button>
+                        <button onclick="setAmount(500000)" class="preset-btn bg-slate-50 hover:bg-slate-100 border border-slate-200 py-2.5 rounded-lg text-xs md:text-sm font-bold transition">۵00,000</button>
+                        <button onclick="setAmount(0)" class="preset-btn bg-gold-500 text-emerald-950 font-black py-2.5 rounded-lg text-xs md:text-sm transition">مبلغ دلخواه</button>
+                    </div>
+                </div>
+
+                <form id="donationForm" onsubmit="handleDonation(event)" class="space-y-4">
+                    <div>
+                        <label for="donate_amount" class="block text-xs font-bold text-slate-500 mb-1">مبلغ نهایی (تومان):</label>
+                        <input type="number" id="donate_amount" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-850 font-bold" placeholder="مبلغ را به تومان وارد کنید" required>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="donor_name" class="block text-xs font-bold text-slate-500 mb-1">نام و نام خانوادگی (اختیاری):</label>
+                            <input type="text" id="donor_name" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-850" placeholder="مثال: محمد احمدی">
+                        </div>
+                        <div>
+                            <label for="donor_phone" class="block text-xs font-bold text-slate-500 mb-1">شماره همراه (اختیاری):</label>
+                            <input type="tel" id="donor_phone" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-850" placeholder="0913xxxxxxx">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="donation_target" class="block text-xs font-bold text-slate-500 mb-1">نیت مصرف کمک مالی:</label>
+                        <select id="donation_target" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-emerald-850">
+                            <option>درمان بیماران سرطانی برخوار</option>
+                            <option>خرید تجهیزات و بسته‌های معیشتی</option>
+                            <option>زکات فطریه عام</option>
+                            <option>زکات فطریه سادات</option>
+                            <option>کفاره روزه و نذورات عام</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-850 hover:bg-emerald-900 text-white font-black py-4 rounded-xl shadow-lg transition">
+                        اتصال به درگاه و تکمیل تراکنش مالی
+                    </button>
+                </form>
+            </div>
+
+            <!-- بخش پخش زنده فعالیت‌ها -->
+            <div id="live" class="lg:col-span-5 bg-white p-6 md:p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-black text-slate-800">پخش زنده خدمات</h2>
+                                <p class="text-xs text-slate-400">شفافیت بی‌واسطه با نیکوکاران</p>
+                            </div>
+                        </div>
+                        <span class="bg-red-600 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
+                            <span class="w-2.5 h-2.5 bg-white rounded-full live-pulse"></span>
+                            زنده
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-slate-500 mb-6 leading-relaxed">
+                        جهت ایجاد شفافیت بی‌سابقه، موسسه به صورت نوبتی مراسمات بسته‌بندی و توزیع بسته‌های دارویی و معیشتی خود را بدون آسیب به حریم خصوصی مددجویان به نمایش می‌گذارد.
+                    </p>
+                </div>
+
+                <!-- پلیر پخش زنده -->
+                <div class="relative bg-slate-900 rounded-2xl aspect-video overflow-hidden group border border-slate-800">
+                    <div class="absolute inset-0 bg-cover bg-center opacity-40" style="background-image: radial-gradient(circle, #0d5c3a 0%, #022c22 100%);"></div>
+                    
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-white p-4">
+                        <div class="w-16 h-16 bg-white/20 hover:bg-white/30 text-white rounded-full flex items-center justify-center text-2xl backdrop-blur-md cursor-pointer transition transform hover:scale-110 mb-3 shadow-lg">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </div>
+                        <span class="text-xs font-bold tracking-widest text-gold-400">پخش زنده جلسه هماهنگی اعضای برخوار</span>
+                        <span class="text-[10px] text-slate-400 mt-1">تعداد بینندگان آنلاین: ۴۲ نفر</span>
+                    </div>
+
+                    <!-- نوار وضعیت پلیر -->
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-3 flex justify-between items-center text-white text-xs">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-pause cursor-pointer"></i>
+                            <span>LIVE</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <i class="fa-solid fa-expand"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-3 bg-amber-50 rounded-xl border border-amber-200/50 text-xs text-amber-800 leading-relaxed">
+                    <i class="fa-solid fa-circle-info ml-1"></i> پخش زنده بعدی: پنجشنبه ساعت ۱۷:۰۰ - روند توزیع سبد سلامت برخوار
+                </div>
+            </div>
+
+        </div>
+
+        <!-- فید ایتا هوشمند و همگام‌سازی شده -->
+        <section id="eitaa-feed" class="mb-16">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-50 text-emerald-850 rounded-lg flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-square-rss"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl md:text-2xl font-black text-slate-800">آخرین فراخوان‌ها و خبرها</h2>
+                        <p class="text-xs text-slate-400">دریافت خودکار اطلاعات از اکانت گروه ایتا</p>
+                    </div>
+                </div>
+                <span class="text-xs bg-emerald-100 text-emerald-850 font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-nodes text-xs"></i>
+                    در حال همگام‌سازی
+                </span>
+            </div>
+
+            <!-- کانتینر اخبار ایتا -->
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- فید‌ها با جاوا اسکریپت لود خواهند شد -->
+            </div>
+        </section>
+
+        <!-- فرم درخواست همکاری داوطلبانه -->
+        <section id="volunteer" class="bg-gradient-to-r from-emerald-900 to-emerald-950 text-white rounded-3xl shadow-xl overflow-hidden p-6 md:p-10 border border-gold-500/20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="bg-gold-500/20 text-gold-400 px-3 py-1 rounded-md text-xs font-bold inline-block">عضویت در یاوران مهر برخوار</span>
+                    <h2 class="text-xl md:text-3xl font-black">پیوستن به شبکه داوطلبان خیریه</h2>
+                    <p class="text-sm text-emerald-100/80 leading-loose">
+                        خیریه حجة ابن الحسن عسکری (عج) برخوار به عنوان یک شبکه مردمی فعال، جهت انجام امور اداری، توزیع ارزاق و بسته‌های دارویی، درمان پزشکی و مستندسازی رسانه‌ای همواره پذیرای همیاری تخصص‌محور نیکوکاران است.
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-gold-400"></i>
+                            <span class="text-xs font-bold text-slate-300">ساعت کار منعطف</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-gold-400"></i>
+                            <span class="text-xs font-bold text-slate-300">سازماندهی حرفه‌ای</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 bg-white/5 backdrop-blur-md p-6 rounded-2xl border border-white/10">
+                    <form id="volunteerForm" onsubmit="handleVolunteer(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="v_name" class="block text-xs font-bold text-slate-300 mb-1">نام و نام خانوادگی:</label>
+                                <input type="text" id="v_name" class="w-full bg-white/10 border border-white/10 rounded-xl p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="نام خود را وارد کنید" required>
+                            </div>
+                            <div>
+                                <label for="v_phone" class="block text-xs font-bold text-slate-300 mb-1">شماره تلفن همراه:</label>
+                                <input type="tel" id="v_phone" class="w-full bg-white/10 border border-white/10 rounded-xl p-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold-500" placeholder="0913xxxxxxx" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="v_specialty" class="block text-xs font-bold text-slate-300 mb-1">زمینه تخصصی مایل به همیاری:</label>
+                            <select id="v_specialty" class="w-full bg-emerald-950 text-white border border-white/10 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-gold-500">
+                                <option>پزشکی، پرستاری و امور پیراپزشکی</option>
+                                <option>تدارکات، بسته‌بندی معیشتی و توزیع هدایا</option>
+                                <option>فناوری اطلاعات، طراحی وب‌سایت و تولید محتوا</option>
+                                <option>امور اداری، هماهنگی دفتری و خدمات تلفنی</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-emerald-950 font-black py-3.5 rounded-xl transition shadow-lg">
+                            ثبت درخواست داوطلبی در شبکه برخوار
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- پنل مدیریت هوشمند (Admin Overlay Panel) -->
+    <div id="adminPanel" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex justify-end transform translate-x-full transition-all duration-300">
+        <div class="w-full max-w-4xl bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
+            
+            <!-- هدر پنل مدیریت -->
+            <div class="p-6 bg-emerald-850 text-white flex justify-between items-center border-b border-gold-500/20">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-lock text-gold-400 text-xl"></i>
+                    <div>
+                        <h2 class="text-lg font-black">داشبورد مدیریت خیریه برخوار</h2>
+                        <p class="text-xs text-emerald-200">دامنه عملیاتی: khirehborkhar.ir</p>
+                    </div>
+                </div>
+                <button onclick="toggleAdminPanel()" class="text-white hover:text-gold-400 text-lg">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- بخش ورود یا لاگین ساده شبیه‌سازی شده -->
+            <div id="admin-login-sec" class="p-12 flex-grow flex flex-col items-center justify-center max-w-md mx-auto text-center">
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-850 rounded-full flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">تایید هویت مدیر موسسه</h3>
+                <p class="text-xs text-slate-400 mb-6">رمز عبور پیش‌فرض برای تست <span class="bg-slate-100 font-mono px-2 py-0.5 rounded text-red-500 font-bold">borkhar1403</span> است.</p>
+                
+                <input type="password" id="admin_password" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 text-center text-lg font-bold tracking-widest focus:ring-2 focus:ring-emerald-850 outline-none" placeholder="••••••••">
+                <button onclick="checkAdminPassword()" class="w-full bg-emerald-850 text-white font-bold py-3 rounded-xl hover:bg-emerald-900 transition">
+                    ورود به پنل کنترلر
+                </button>
+            </div>
+
+            <!-- محتوای داشبورد پس از ورود موفق -->
+            <div id="admin-dashboard-sec" class="hidden p-6 space-y-6 flex-grow">
+                
+                <!-- کارت‌های خلاصه وضعیت ادمین -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-400 block">ثبت‌نامی داوطلبان</span>
+                        <span class="text-2xl font-black text-emerald-850" id="dash-volunteers-count">۳ نفر</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-400 block">وضعیت ربات ایتا</span>
+                        <span class="text-sm font-bold text-emerald-600 flex items-center gap-1.5 mt-1">
+                            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+                            فعال و آماده اسکن
+                        </span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-400 block">مجموع مشارکت شبیه‌سازی‌شده</span>
+                        <span class="text-xl font-bold text-slate-800 font-mono">۴,۲۵۰,۰۰۰ تومان</span>
+                    </div>
+                </div>
+
+                <!-- کنترلر ربات ایتا و هوش مصنوعی تولید فراخوان -->
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl space-y-4">
+                    <div class="flex justify-between items-center pb-2 border-b">
+                        <h3 class="font-black text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-network-wired text-emerald-850"></i>
+                            کنترلر ربات اسکرپر کانال ایتا (eitaa.com/khairiehborkhar)
+                        </h3>
+                        <button onclick="triggerEitaaSync()" class="bg-emerald-850 hover:bg-emerald-900 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-1">
+                            <i class="fa-solid fa-sync"></i>
+                            شروع همگام‌سازی لحظه‌ای
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-400">با زدن دکمه همگام‌سازی، خزنده اختصاصی اخبار جدید را از کانال عمومی ایتا دریافت کرده و با دیتابیس لوکال تطبیق می‌دهد.</p>
+                    <div class="bg-slate-900 text-slate-300 font-mono text-xs p-4 rounded-xl max-h-32 overflow-y-auto text-left" style="direction: ltr;" id="sync-logs">
+                        [LOG 11:28:10] Eitaa scraper initialized successfully.<br>
+                        [LOG 11:28:12] Crawling target: https://eitaa.com/khairiehborkhar<br>
+                        [LOG 11:28:15] Connection secure. Waiting for manual sync trigger...
+                    </div>
+
+                    <!-- بخش ادغام شده تولید فراخوان هوشمند با Gemini API -->
+                    <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 mt-4">
+                        <h4 class="font-bold text-emerald-950 text-sm mb-2 flex items-center gap-1">
+                            <i class="fa-solid fa-wand-magic-sparkles text-gold-500"></i>
+                            تولید هوشمند فراخوان کانال با دستیار هوش مصنوعی ✨
+                        </h4>
+                        <p class="text-xs text-emerald-800 mb-3">یک موضوع کوتاه بنویسید تا هوش مصنوعی آن را تبدیل به یک پست جذاب، تاثیرگذار و همراه با اموجی‌های زیبا برای کانال ایتا کند.</p>
+                        <div class="space-y-3">
+                            <textarea id="ai-appeal-prompt" rows="3" class="w-full p-2.5 text-xs rounded-lg border border-emerald-200 focus:ring-2 focus:ring-emerald-850 focus:outline-none" placeholder="مثال: فراخوان برای کمک به تامین هزینه داروی بیمار سرطانی ۳۵ ساله با سه فرزند در برخوار"></textarea>
+                            <div class="flex gap-2">
+                                <select id="ai-appeal-tone" class="bg-white border border-slate-200 text-xs rounded-lg px-2 py-1.5 focus:outline-none">
+                                    <option value="احساسی و همدلانه">لحن صمیمی و عاطفی</option>
+                                    <option value="خیلی فوری و اضطراری">لحن فوری و جدی</option>
+                                    <option value="رسمی و گزارش‌ کارکرد">لحن رسمی و گزارش محور</option>
+                                </select>
+                                <button onclick="generateAIAppeal()" id="ai-appeal-btn" class="bg-gold-500 hover:bg-gold-600 text-emerald-950 text-xs font-black px-4 py-1.5 rounded-lg transition flex items-center gap-1">
+                                    تولید فراخوان هوشمند ✨
+                                </button>
+                            </div>
+                            <div id="ai-appeal-output-container" class="hidden mt-3 space-y-2">
+                                <label class="block text-[11px] font-bold text-slate-500">نتیجه تولید شده توسط هوش مصنوعی:</label>
+                                <textarea id="ai-appeal-output" rows="6" class="w-full p-2.5 text-xs rounded-lg bg-white border border-emerald-200 font-mono text-slate-700 focus:outline-none" readonly></textarea>
+                                <button onclick="copyGeneratedAppeal()" class="bg-emerald-850 hover:bg-emerald-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">
+                                    کپی متن فراخوان
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- جدول داوطلبان جدید ثبت‌نام شده -->
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl">
+                    <h3 class="font-black text-slate-700 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-hands-holding-heart text-emerald-850"></i>
+                        لیست داوطلبان جدید (شبکه یاوران مهر)
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-right">
+                            <thead class="bg-slate-50 text-slate-500 font-bold">
+                                <tr>
+                                    <th class="p-3 rounded-r-lg">نام داوطلب</th>
+                                    <th class="p-3">شماره تماس</th>
+                                    <th class="p-3">تخصص اصلی</th>
+                                    <th class="p-3 rounded-l-lg">وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-volunteers-list" class="divide-y divide-slate-100">
+                                <!-- داده‌های جدول از متغیرهای برنامه خوانده می‌شوند -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- دکمه خروج/پایین پنل مدیریت -->
+            <div class="p-6 bg-slate-50 border-t border-slate-200 flex justify-between">
+                <button onclick="resetAdminPanel()" class="text-xs font-bold text-red-500">خروج و قفل کردن داشبورد</button>
+                <span class="text-xs text-slate-400">خیریه برخوار khirehborkhar.ir</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- فوتر بزرگ سایت -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+            <div class="md:col-span-2 space-y-4">
+                <div class="flex items-center gap-3 text-white">
+                    <div class="w-10 h-10 bg-emerald-800 text-gold-400 rounded-full flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <span class="font-black text-lg">خیریه حجة ابن الحسن عسکری (عج)</span>
+                </div>
+                <p class="text-sm text-slate-400 leading-loose">
+                    موسسه خیریه حجة ابن الحسن عسکری (عج) شهرستان برخوار، تشکلی مردم‌نهاد، مستقل و غیرانتفاعی است که تمرکز تام و عمیق خود را بر کاهش دردهای درمانی، دارویی و معیشتی بیماران صعب‌العلاج و بیماران نیازمند منطقه معطوف داشته است.
+                </p>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4 text-md border-r-4 border-gold-500 pr-2">دسترسی سریع</h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li><a href="#about" class="hover:text-gold-400 transition">درباره موسسه</a></li>
+                    <li><a href="#campaign" class="hover:text-gold-400 transition">پویش درمان بیماران</a></li>
+                    <li><a href="#live" class="hover:text-gold-400 transition">پخش زنده خدمات</a></li>
+                    <li><a href="#volunteer" class="hover:text-gold-400 transition">پیوستن به داوطلبان</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="text-white font-bold mb-4 text-md border-r-4 border-gold-500 pr-2">تماس با خیریه</h3>
+                <p class="text-sm text-slate-400 leading-loose mb-2">
+                    برخوار، خیابان ولیعصر، دفتر مرکزی خیریه حجة ابن الحسن العسکری (عج)
+                </p>
+                <div class="flex items-center gap-2 text-gold-400 text-xs">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Eitaa Channel: @khairiehborkhar</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>کلیه حقوق مادی و معنوی پورتال متعلق به موسسه خیریه حجة ابن الحسن عسکری (عج) برخوار می‌باشد.</p>
+            <p class="font-mono">Domain: khirehborkhar.ir</p>
+        </div>
+    </footer>
+
+    <!-- پاپ‌آپ پرداخت شبیه‌سازی شده موقت -->
+    <div id="paymentModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-md w-full rounded-3xl p-6 shadow-2xl border border-slate-100 relative">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-850 rounded-full flex items-center justify-center text-3xl mx-auto mb-3">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="font-black text-lg text-slate-800">تراکنش مالی شبیه‌سازی‌شده</h3>
+                <p class="text-xs text-slate-400 mt-1">اتصال به درگاه بانکی آزمایشی</p>
+            </div>
+            
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6 space-y-2 text-sm">
+                <div class="flex justify-between"><span class="text-slate-400">واریز کننده:</span><span id="p-donor-name" class="font-bold">مردمی</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">مبلغ هدیه:</span><span id="p-amount" class="font-mono font-bold text-emerald-850">0 تومان</span></div>
+                <div class="flex justify-between"><span class="text-slate-400">نیت مصرف:</span><span id="p-target" class="font-bold text-slate-600">کمک به بیماران سرطانی</span></div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="confirmDonation()" class="flex-grow bg-emerald-850 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl transition">
+                    پرداخت موفقیت‌آمیز آزمایشی
+                </button>
+                <button onclick="closePaymentModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-3 rounded-xl font-bold transition">
+                    انصراف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- چت‌باکس هوشمند و شناور نیکوکاران (Gemini AI Support) -->
+    <div class="fixed bottom-5 left-5 z-50">
+        <!-- دکمه شناور چت -->
+        <button onclick="toggleAIChat()" class="bg-emerald-850 hover:bg-emerald-900 text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition transform hover:scale-110 relative border-2 border-gold-400">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] px-1.5 py-0.5 rounded-full font-black">آنلاین</span>
+        </button>
+
+        <!-- کادر چت هوش مصنوعی -->
+        <div id="ai-chat-box" class="hidden absolute bottom-16 left-0 w-80 md:w-96 bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col h-[450px]">
+            <!-- هدر چت -->
+            <div class="p-4 bg-emerald-850 text-white flex justify-between items-center border-b border-gold-500/20">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gold-500/20 text-gold-400 rounded-full flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-black text-xs md:text-sm">دستیار همدل و هوشمند خیریه ✨</h4>
+                        <p class="text-[9px] text-emerald-200">پاسخ آنلاین به سوالات شرعی و مشارکت</p>
+                    </div>
+                </div>
+                <button onclick="toggleAIChat()" class="text-white/80 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- بدنه پیام‌ها -->
+            <div id="ai-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 text-xs">
+                <!-- خوش آمد گویی -->
+                <div class="flex items-start gap-2">
+                    <div class="w-6 h-6 bg-emerald-50 text-emerald-850 rounded-full flex items-center justify-center text-[10px] shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-100 text-slate-800 p-2.5 rounded-2xl rounded-tr-none leading-relaxed">
+                        سلام نیکوکار گرامی! من همیار هوشمند موسسه خیریه حجة ابن الحسن عسکری (عج) برخوار هستم. 🌸
+                        <br><br>
+                        هرگونه سوالی درباره چگونگی پرداخت فطریه، زکات، نذورات، مبالغ کفاره، پروژه‌های فعال حمایتی یا پیوستن به جمع داوطلبان دارید از من بپرسید تا راهنمایی‌تان کنم.
+                    </div>
+                </div>
+            </div>
+
+            <!-- اینپوت چت -->
+            <div class="p-3 bg-slate-50 border-t border-slate-100 flex gap-2">
+                <input type="text" id="ai-chat-input" onkeypress="handleAIChatKeyPress(event)" class="flex-grow p-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-850" placeholder="سوال خود را بنویسید...">
+                <button onclick="sendAIChatMessage()" class="bg-emerald-850 hover:bg-emerald-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- اسکریپت کنترلر منطق وب‌سایت و ادغام هوش مصنوعی Gemini -->
+    <script>
+        // دیتای موقت و شبیه‌ساز پایگاه داده
+        let volunteers = [
+            { name: "حسین علی‌پور", phone: "09132214455", specialty: "تدارکات و توزیع بسته‌ها" },
+            { name: "مریم برخواری", phone: "09138896677", specialty: "پزشکی و خدمات درمانی" }
+        ];
+
+        let eitaaNews = [
+            { 
+                title: "طرح اضطراری فطریه بیماران سرطانی برخوار",
+                content: "بیش از ۱۸۰ پرونده فعال بیماران صعب‌العلاج منتظر یاری شما نیکوکاران در قالب زکات فطره، نذورات و کفارات هستند. لطفاً مبالغ را فقط به شماره کارت‌های معتبر بنام موسسه واریز نمایید.", 
+                date: "امروز", 
+                tag: "فراخوان اضطراری",
+                icon: "fa-solid fa-triangle-exclamation"
+            },
+            { 
+                title: "گزارش شفافیت توزیع داروهای خاص",
+                content: "به فضل الهی و کمک‌های اهدایی شما در ماه گذشته، تعداد ۴۲ پرونده دارویی بیماران تحت پوشش تسویه و اقلام گران‌قیمت تهیه و مستقیماً تحویل بیماران گردید.", 
+                date: "۲ روز پیش", 
+                tag: "گزارش شفافیت",
+                icon: "fa-solid fa-clipboard-check"
+            },
+            { 
+                title: "جذب داوطلبان بخش پیراپزشکی",
+                content: "موسسه برخوار جهت پایش سلامت دوره‌ای مددجویان در منزل، نیاز به همیاری داوطلبانه پرستاران شریف منطقه دارد. لطفاً فرم همکاری داوطلبان را در سایت پر نمایید.", 
+                date: "هفته گذشته", 
+                tag: "جذب داوطلب",
+                icon: "fa-solid fa-users"
+            }
+        ];
+
+        // لود اولیه اخبار
+        window.onload = function() {
+            renderNews();
+            updateStats();
+        };
+
+        // لود فید اخبار در رابط کاربری
+        function renderNews() {
+            const container = document.getElementById("news-container");
+            container.innerHTML = "";
+            eitaaNews.forEach((news, index) => {
+                const card = `
+                    <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 flex flex-col justify-between hover:-translate-y-1 transition duration-300">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="bg-emerald-50 text-emerald-850 text-xs font-bold px-2.5 py-1 rounded-md flex items-center gap-1">
+                                    <i class="${news.icon}"></i>
+                                    ${news.tag}
+                                </span>
+                                <span class="text-xs text-slate-400 font-bold">${news.date}</span>
+                            </div>
+                            <h3 class="font-black text-slate-800 text-lg mb-3 leading-relaxed">${news.title}</h3>
+                            <p class="text-sm text-slate-500 leading-relaxed">${news.content}</p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-xs text-slate-400">منبع: کانال ایتا برخوار</span>
+                            <a href="https://eitaa.com/khairiehborkhar" target="_blank" class="text-xs text-emerald-850 hover:text-gold-600 font-bold flex items-center gap-1">
+                                مشاهده در ایتا
+                                <i class="fa-solid fa-arrow-left"></i>
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // بروزرسانی آمار ادمین
+        function updateStats() {
+            document.getElementById("dash-volunteers-count").innerText = `${volunteers.length} نفر`;
+            
+            // تولید جدول داوطلبان در بخش ادمین
+            const listContainer = document.getElementById("admin-volunteers-list");
+            listContainer.innerHTML = "";
+            volunteers.forEach(v => {
+                const row = `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold">${v.name}</td>
+                        <td class="p-3 font-mono">${v.phone}</td>
+                        <td class="p-3 text-slate-500">${v.specialty}</td>
+                        <td class="p-3"><span class="bg-amber-100 text-amber-800 text-xs px-2 py-0.5 rounded-full font-bold">در انتظار بررسی</span></td>
+                    </tr>
+                `;
+                listContainer.innerHTML += row;
+            });
+        }
+
+        // عملکرد کپی کردن متن شماره کارت‌ها
+        function copyText(text) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            showToast("شماره کارت با موفقیت کپی شد. خیرتان قبول حق باد.");
+        }
+
+        // نمایش پاپ‌آپ اطلاع‌رسانی
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-message").innerText = message;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            
+            setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 4000);
+        }
+
+        // عملکرد دکمه‌های پیش‌فرض مبالغ
+        function setAmount(val) {
+            const input = document.getElementById("donate_amount");
+            if (val === 0) {
+                input.value = "";
+                input.focus();
+            } else {
+                input.value = val;
+            }
+        }
+
+        // مدیریت ارسال فرم کمک مالی و باز کردن درگاه آزمایشی
+        function handleDonation(event) {
+            event.preventDefault();
+            const amount = document.getElementById("donate_amount").value;
+            const donorName = document.getElementById("donor_name").value || "ناشناس";
+            const target = document.getElementById("donation_target").value;
+
+            document.getElementById("p-donor-name").innerText = donorName;
+            document.getElementById("p-amount").innerText = `${parseInt(amount).toLocaleString()} تومان`;
+            document.getElementById("p-target").innerText = target;
+
+            document.getElementById("paymentModal").classList.remove("hidden");
+            document.getElementById("paymentModal").classList.add("flex");
+        }
+
+        function closePaymentModal() {
+            document.getElementById("paymentModal").classList.add("hidden");
+            document.getElementById("paymentModal").classList.remove("flex");
+        }
+
+        function confirmDonation() {
+            closePaymentModal();
+            showToast("تراکنش با موفقیت شبیه‌سازی شد. از کمک سخاوتمندانه شما متشکریم!");
+            document.getElementById("donationForm").reset();
+        }
+
+        // مدیریت فرم ثبت‌نام داوطلبین
+        function handleVolunteer(event) {
+            event.preventDefault();
+            const name = document.getElementById("v_name").value;
+            const phone = document.getElementById("v_phone").value;
+            const specialty = document.getElementById("v_specialty").value;
+
+            volunteers.push({ name, phone, specialty });
+            updateStats();
+
+            showToast("ثبت‌نام شما با موفقیت انجام شد. همکاران ما بزودی تماس خواهند گرفت.");
+            document.getElementById("volunteerForm").reset();
+        }
+
+        // مدیریت پنل کاربری ادمین
+        function toggleAdminPanel() {
+            const panel = document.getElementById("adminPanel");
+            panel.classList.toggle("translate-x-full");
+        }
+
+        function checkAdminPassword() {
+            const pass = document.getElementById("admin_password").value;
+            if (pass === "borkhar1403") {
+                document.getElementById("admin-login-sec").classList.add("hidden");
+                document.getElementById("admin-dashboard-sec").classList.remove("hidden");
+                showToast("به سیستم کنترل پورتال خوش آمدید.");
+            } else {
+                showToast("رمز عبور اشتباه است!");
+            }
+        }
+
+        function resetAdminPanel() {
+            document.getElementById("admin_password").value = "";
+            document.getElementById("admin-login-sec").classList.remove("hidden");
+            document.getElementById("admin-dashboard-sec").classList.add("hidden");
+            toggleAdminPanel();
+            showToast("از پنل مدیریت خارج شدید.");
+        }
+
+        // شبیه‌ساز همگام‌سازی زنده با کانال ایتا
+        function triggerEitaaSync() {
+            const logBox = document.getElementById("sync-logs");
+            logBox.innerHTML += `<br>[LOG ${new Date().toLocaleTimeString()}] Accessing public feed: @khairiehborkhar...`;
+            
+            setTimeout(() => {
+                logBox.innerHTML += `<br>[LOG ${new Date().toLocaleTimeString()}] 1 new post fetched from Eitaa. Updates written into SQL Local.`;
+                logBox.scrollTop = logBox.scrollHeight;
+                
+                // اضافه کردن پست شبیه‌سازی شده جدید به آرایه
+                eitaaNews.unshift({
+                    title: "کمک نقدی فوری به دختربچه بیمار برخواری",
+                    content: "یکی از فرزندان تحت پوشش در منطقه برخوار نیاز فوری به جراحی ستون فقرات پیدا کرده است. مبلغ تخمینی عمل ۱۵ میلیون تومان است. لطفاً مبالغ نذری خود را واریز نمایید.",
+                    date: "چند لحظه پیش",
+                    tag: "فوری درمانی",
+                    icon: "fa-solid fa-hospital"
+                });
+                renderNews();
+                showToast("همگام‌سازی خودکار با ایتا با موفقیت انجام شد و اخبار جدید واکشی گردید.");
+            }, 1500);
+        }
+
+        // ==============================================================================
+        // 🔮 هسته ادغام هوش مصنوعی GEMINI (مکانیزم کلاینت به همراه بک‌آف نمایی و هندلینگ خطا)
+        // ==============================================================================
+
+        // کلاینت مرکزی تماس با API جهت جلوگیری از تداخل کد
+        async function callGeminiAPI(payload) {
+            const apiKey = ""; // محیط کاربری کلید را هنگام اجرا تزریق می‌کند.
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) {
+                        return await response.json();
+                    }
+                } catch (error) {
+                    // فرآیند تلاش مجدد طبق دستورالعمل‌ها به صورت سایلنت انجام می‌شود
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+            throw new Error("متاسفانه ارتباط با هوش مصنوعی برقرار نشد. لطفا ارتباط اینترنت را بررسی کرده یا مجددا تلاش کنید.");
+        }
+
+        // عملکرد ۱: تولید هوشمند فراخوان کانال برای ادمین
+        async function generateAIAppeal() {
+            const promptInput = document.getElementById("ai-appeal-prompt").value.trim();
+            const tone = document.getElementById("ai-appeal-tone").value;
+            const btn = document.getElementById("ai-appeal-btn");
+
+            if (!promptInput) {
+                showToast("لطفا ابتدا موضوع فراخوان را بنویسید.");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> در حال پردازش با هوش مصنوعی...`;
+
+            const systemPrompt = `تو یک مدیر روابط عمومی بسیار مسلط و متعهد به فرهنگ نیکوکاری برای خیریه حجة ابن الحسن عسکری (عج) برخوار هستی. وظیفه تو گرفتن موضوع کوتاه فراخوان و تبدیل آن به یک پست بسیار زیبا، صمیمی، متقاعدکننده، تاثیرگذار و آراسته به اموجی‌های متناسب برای پیام‌رسان ایتا است. به مخاطبان برخواری صمیمانه سلام کن، ارزش کار خیر را یادآور شو، و اطلاعات واریز را در پایان پست به شکلی کاملا منظم جایگذاری کن. کارت‌های واریز به نام خیریه: کارت ملی فطریه عام (6037991295058568)، کارت سپه فطریه سادات (5892107444882259)، کارت توسعه تعاون کفاره (5029087001545279). لحن درخواستی: ${tone}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: `موضوع فراخوان: ${promptInput}` }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const result = await callGeminiAPI(payload);
+                const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                    document.getElementById("ai-appeal-output").value = text;
+                    document.getElementById("ai-appeal-output-container").classList.remove("hidden");
+                    showToast("فراخوان با موفقیت تولید شد ✨");
+                } else {
+                    showToast("پاسخی دریافت نشد. مجددا تلاش کنید.");
+                }
+            } catch (error) {
+                showToast(error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `تولید فراخوان هوشمند ✨`;
+            }
+        }
+
+        function copyGeneratedAppeal() {
+            const txt = document.getElementById("ai-appeal-output").value;
+            navigator.clipboard.writeText(txt).then(() => {
+                showToast("فراخوان تولید شده کپی شد.");
+            }).catch(() => {
+                // فال‌بک برای امنیت آی‌فریم‌ها
+                const el = document.createElement('textarea');
+                el.value = txt;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                showToast("فراخوان تولید شده کپی شد.");
+            });
+        }
+
+        // عملکرد ۲: دستیار و چت‌باکس شناور نیکوکاران در فرانت‌اند
+        function toggleAIChat() {
+            const chat = document.getElementById("ai-chat-box");
+            chat.classList.toggle("hidden");
+        }
+
+        function handleAIChatKeyPress(event) {
+            if (event.key === "Enter") {
+                sendAIChatMessage();
+            }
+        }
+
+        async function sendAIChatMessage() {
+            const input = document.getElementById("ai-chat-input");
+            const query = input.value.trim();
+            if (!query) return;
+
+            // نمایش پیام کاربر در باکس چت
+            const chatMessages = document.getElementById("ai-chat-messages");
+            const userMsgHtml = `
+                <div class="flex items-start gap-2 justify-end">
+                    <div class="bg-emerald-850 text-white p-2.5 rounded-2xl rounded-tl-none leading-relaxed max-w-[85%]">
+                        ${query}
+                    </div>
+                </div>
+            `;
+            chatMessages.innerHTML += userMsgHtml;
+            input.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // ایجاد پیام در حال لودینگ
+            const loadingId = "ai-loading-" + Date.now();
+            const loadingHtml = `
+                <div id="${loadingId}" class="flex items-start gap-2">
+                    <div class="w-6 h-6 bg-emerald-50 text-emerald-850 rounded-full flex items-center justify-center text-[10px] shrink-0">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="bg-slate-100 text-slate-500 p-2.5 rounded-2xl rounded-tr-none flex items-center gap-1">
+                        <i class="fa-solid fa-spinner animate-spin"></i>
+                        <span>درحال بررسی و پاسخ...</span>
+                    </div>
+                </div>
+            `;
+            chatMessages.innerHTML += loadingHtml;
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            // پیکربندی سیستم پرامپت دستیار
+            const systemPrompt = `تو دستیار صمیمی، دلسوز، بسیار مودب و باوقار موسسه خیریه حجة ابن الحسن عسکری (عج) برخوار هستی. آدرس سایت ما khirehborkhar.ir است. اطلاعات ما: ۳۲۰ خانواده نیازمند را پوشش مستمر می‌دهیم. ۱۸۵ پرونده پزشکی فعال برای بیماران صعب‌العلاج و سرطانی داریم. شماره کارت‌های رسمی ما: بانک ملی فطریه عام (6037991295058568)، بانک سپه فطریه سادات (5892107444882259)، بانک توسعه تعاون کفاره (5029087001545279). همواره پاسخ‌های کوتاه، گرم و دلنشین ارائه بده و نیکوکاران را با کلمات محبت‌آمیز راهنمایی کن. اگر درباره مبالغ شرعی فطریه یا کفاره امسال سوال شد، بگو مبالغ مصوب دفتر مراجع عظام تقلید مورد تایید است اما هر مقدار نیکوکاری مایل باشند پذیرا هستیم.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: query }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            try {
+                const result = await callGeminiAPI(payload);
+                const reply = result.candidates?.[0]?.content?.parts?.[0]?.text || "پوزش می‌طلبم، لطفا سوال خود را به شکل دیگری بنویسید.";
+                
+                // حذف المان لودینگ و اضافه کردن پاسخ واقعی
+                document.getElementById(loadingId).remove();
+                const replyHtml = `
+                    <div class="flex items-start gap-2">
+                        <div class="w-6 h-6 bg-emerald-50 text-emerald-850 rounded-full flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="bg-slate-100 text-slate-800 p-2.5 rounded-2xl rounded-tr-none leading-relaxed max-w-[85%]">
+                            ${reply}
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += replyHtml;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            } catch (error) {
+                document.getElementById(loadingId).remove();
+                const errorHtml = `
+                    <div class="flex items-start gap-2">
+                        <div class="w-6 h-6 bg-red-50 text-red-600 rounded-full flex items-center justify-center text-[10px] shrink-0">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="bg-red-50 text-red-800 p-2.5 rounded-2xl rounded-tr-none leading-relaxed">
+                            متاسفانه پاسخی دریافت نشد. لطفا مجددا امتحان کنید.
+                        </div>
+                    </div>
+                `;
+                chatMessages.innerHTML += errorHtml;
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+        }
+    </script>
+</body>
+</html>
